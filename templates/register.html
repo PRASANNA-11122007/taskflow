@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<form class="card auth" method="post">
+  <h1>Create account</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+  <label>Email<input type="email" name="email" required maxlength="150" autocomplete="email"></label>
+  <label>Password (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+  <button class="btn primary">Create account</button>
+  <p class="muted">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</form>
+{% endblock %}

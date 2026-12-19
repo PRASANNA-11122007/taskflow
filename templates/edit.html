@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Edit task{% endblock %}
+{% block content %}
+<form class="card auth" method="post">
+  <h1>Edit task</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title<input name="title" required maxlength="150" value="{{ task.title }}"></label>
+  <label>Description<textarea name="description" rows="3" maxlength="1000">{{ task.description or '' }}</textarea></label>
+  <div class="row">
+    <label>Priority<select name="priority">{% for p in priorities %}<option value="{{ p }}" {{ 'selected' if task.priority == p }}>{{ p|capitalize }}</option>{% endfor %}</select></label>
+    <label>Status<select name="status">{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if task.status == s }}>{{ labels[s] }}</option>{% endfor %}</select></label>
+  </div>
+  <label>Due date<input type="date" name="due_date" value="{{ task.due_date or '' }}"></label>
+  <button class="btn primary">Save changes</button>
+  <a class="btn ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+<section class="list">
+  {% for t in tasks %}
+  <article class="card task {{ t.status }}">
+    <div class="task-head">
+      <h3>{{ t.title }}</h3>
+      <span class="pill p-{{ t.priority }}">{{ t.priority|capitalize }}</span>
+    </div>
+    {% if t.description %}<p>{{ t.description }}</p>{% endif %}
+    <p class="muted">{{ labels[t.status] }}{% if t.due_date %} · Due {{ t.due_date }}{% if t.status != 'done' and t.due_date < today %} <b class="late">(overdue)</b>{% endif %}{% endif %}</p>
+    <div class="actions">
+      {% for s, l in labels.items() if s != t.status %}
+      <form method="post" action="{{ url_for('set_status', task_id=t.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="status" value="{{ s }}"><button class="btn ghost small">{{ l }}</button></form>
+      {% endfor %}
+      <a class="btn ghost small" href="{{ url_for('edit_task', task_id=t.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_task', task_id=t.id) }}" data-confirm="Delete this task?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn danger small">Delete</button></form>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">No tasks here yet. Add your first task above.</p>
+  {% endfor %}
+</section>

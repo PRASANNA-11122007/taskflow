@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My tasks{% endblock %}
+{% block content %}
+<p class="muted live-note"><span class="dot"></span> Live: tasks refresh automatically every few seconds</p>
+<div id="live-stats">{% include "_stats.html" %}</div>
+
+<form class="card add" method="post" action="{{ url_for('add_task') }}">
+  <h2>New task</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Title<input name="title" required maxlength="150"></label>
+  <label>Description<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+  <div class="row">
+    <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+    <label>Due date<input type="date" name="due_date"></label>
+  </div>
+  <button class="btn primary">Add task</button>
+</form>
+
+<form class="filters" method="get">
+  <input name="q" placeholder="Search tasks" value="{{ f.q }}">
+  <select name="status"><option value="">All status</option>{% for s, l in labels.items() %}<option value="{{ s }}" {{ 'selected' if f.status == s }}>{{ l }}</option>{% endfor %}</select>
+  <select name="priority"><option value="">All priority</option>{% for p in ['low','medium','high'] %}<option value="{{ p }}" {{ 'selected' if f.priority == p }}>{{ p|capitalize }}</option>{% endfor %}</select>
+  <button class="btn ghost small">Filter</button>
+  {% if f.q or f.status or f.priority %}<a class="btn ghost small" href="{{ url_for('dashboard') }}">Clear</a>{% endif %}
+</form>
+
+<div id="live-list">{% include "_list.html" %}</div>
+{% endblock %}

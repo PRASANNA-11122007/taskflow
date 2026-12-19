@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form class="card auth" method="post">
+  <h1>Log in</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="btn primary">Log in</button>
+  <p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</form>
+{% endblock %}
